@@ -1,0 +1,32 @@
+@page
+@model CarRentalForms.Pages.BookingModel
+@{
+    ViewData["Title"] = "Car Booking";
+}
+
+<h2>Book Your Car</h2>
+
+<form method="post">
+    <label for="name">Full Name:</label>
+    <input type="text" id="name" name="Name" required />
+
+    <label for="car">Select Car:</label>
+    <select id="car" name="Car">
+        <option value="Honda Civic">Honda Civic</option>
+        <option value="Toyota Corolla">Toyota Corolla</option>
+        <option value="Suzuki Alto">Suzuki Alto</option>
+    </select>
+
+    <label for="days">Number of Days:</label>
+    <input type="number" id="days" name="Days" min="1" required />
+
+    <button type="submit">Book Now</button>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <p style="color: green;">@Model.Message</p>
+}
+
+<link rel="stylesheet" href="~/css/style.css" />
+<script src="~/js/script.js"></script>
